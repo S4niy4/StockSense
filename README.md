@@ -110,7 +110,9 @@ SKU-MED-031,Dolo 650mg Tablets (Strip of 15),22,26,34,2,2026-12-25,"15,18,20,22,
    NODE_ENV=production npm start
    ```
 6. Deploy static frontend to GitHub Pages:
-   - Run `npm run build` and publish the generated `dist/` folder (do not point GitHub Pages directly at the unbuilt repository root `index.html`). Production builds use relative `./` asset paths so subpath URLs like `https://<username>.github.io/<repo>/` load cleanly.
+   - The included `.github/workflows/deploy.yml` workflow automatically runs `npm run build` and deploys `dist/` on pushes to `main` or `master`.
+   - In your GitHub repository, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions** (do not set Source to *Deploy from a branch* on the unbuilt root `/`, because browsers cannot load raw `/src/main.tsx`).
+   - Production builds use relative `./` asset paths so subpath URLs like `https://<username>.github.io/<repo>/` load cleanly.
    - Note: Because GitHub Pages serves static files without the Express `/api/ask` backend, the AI Copilot automatically switches to its built-in deterministic calculated insights mode on GitHub Pages.
 
 ## Assumptions and limitations
