@@ -109,6 +109,9 @@ SKU-MED-031,Dolo 650mg Tablets (Strip of 15),22,26,34,2,2026-12-25,"15,18,20,22,
    npm run build
    NODE_ENV=production npm start
    ```
+6. Deploy static frontend to GitHub Pages:
+   - Run `npm run build` and publish the generated `dist/` folder (do not point GitHub Pages directly at the unbuilt repository root `index.html`). Production builds use relative `./` asset paths so subpath URLs like `https://<username>.github.io/<repo>/` load cleanly.
+   - Note: Because GitHub Pages serves static files without the Express `/api/ask` backend, the AI Copilot automatically switches to its built-in deterministic calculated insights mode on GitHub Pages.
 
 ## Assumptions and limitations
 - Demand forecasting uses a simple moving average of recent daily sales without seasonal ML adjustment (use the What-If Demand slider for festive spikes).
